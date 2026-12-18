@@ -1,58 +1,61 @@
 # DiskCleaner
 
-跨平台磁盘清理工具（Windows + Android），智能扫描并清理系统垃圾文件。Windows 版单文件 5MB，开箱即用。
+DiskCleaner 是 Windows 磁盘清理与重复文件管理工具，提供垃圾清理、重复文件删除与归集、软件搬家和软件还家。Windows 版持续维护；Android 版保留为免费存档版，暂停维护。
+
+当前 Windows 版本：**v0.0.7-aas**。
 
 <img src="docs/screenshot.png" width="600" alt="DiskCleaner 界面截图" />
 
 ## 功能特点
 
-- **116+ 清理目标**：覆盖系统临时文件、浏览器缓存、包管理器、IDE 缓存、通讯软件等
-- **安全分级**：🟢 安全删除 / 🟡 需确认 两级标记，防止误删
-- **极速扫描**：搭配 Everything 仅需 ~5 秒；无 Everything 约 30 秒
-- **磁盘缓存**：重启应用秒开，无需重新扫描
-- **自定义目标**：支持外置 JSON 配置文件扩展清理规则
-- **单实例保护**：重复打开自动激活已有窗口
-- **跨平台支持**：原生支持 Windows (x86_64) 与 Android (arm64-v8a)
+- **垃圾清理**：数百个内置目标，覆盖系统临时文件、浏览器、包管理器、IDE、通信软件、GPU 着色器和 AI 模型缓存；支持外置 `custom_targets.json`
+- **安全分级**：Safe 默认勾选，Review 需手动确认；系统和已注册安装根目录受保护
+- **极速索引**：优先使用 Everything；不可用时回退到并行文件系统遍历
+- **重复文件**：BLAKE3 渐进式检测，删除前全文校验；支持保留最新/最早、保留份数、按盘符保留和集中到一个盘
+- **软件搬家与还家**：robocopy 复制与校验、NTFS junction 和 manifest 记录；支持独立记录页与恢复流程
+- **会员与邀请**：重复文件归集为会员功能，其余核心功能免费；¥3.99 终身授权最多绑定两台电脑，邀请第 1/2/3 位朋友分别累计 1/2/3 年
+- **设置中心**：会员、邀请、关于、联系与支持、下载链接分区展示
+- **中英界面**：支持运行时切换
 
-## 快速开始
+## 下载与使用
 
-### 便携版（推荐）
+1. 下载最新 [Release](https://github.com/mosjin/DiskCleanerSimple/releases) 中的便携 ZIP。
+2. 解压后双击 `Start.bat`，启动器会同时启动 Everything 和 DiskCleaner。
+3. 进入「清理」「重复文件」「软件搬家」或「软件还家」页操作。
 
-1. 下载最新 [Release](https://github.com/mosjin/DiskCleanerSimple/releases)
-2. 双击 `Start.bat`（自动启动 Everything + DiskCleaner）
-3. 选择要清理的项目 → 点击「清理」
+也可直接双击 `DiskCleaner.exe`。Everything 未运行时会回退到文件系统扫描，速度通常较慢。
 
-### Android 版
-### Android 版
+便携包已包含 `Everything.exe`、`Everything64.dll`、语言文件和便携配置，无需另行安装 Everything。
 
-1. 下载最新 [v0.0.3 APK](https://github.com/mosjin/DiskCleanerSimple/releases/download/v0.0.3/DiskCleaner-v0.0.3.apk)
-2. 安装到 Android 手机
-3. 启动并授予「所有文件访问」权限
-4. 开始扫描与重复文件检测
+## 会员购买与激活
 
-### 手动运行
+1. 打开「设置 → 会员」。
+2. 输入邮箱，获取并填写验证码。
+3. 点击「购买终身授权」，进入 Stripe 收银台。
+4. 支付完成后收到授权邮件，回到客户端激活本机。
 
-直接双击 `DiskCleaner.exe` 即可运行。
+会员授权最多绑定两台电脑；激活后可离线验签。清理、重复文件查找与删除、软件搬家和还家持续免费，只有独立归集与「复制并删除原件」需要会员授权。
 
-> 搭配 [Everything](https://www.voidtools.com/) 可获得最佳扫描性能（~5s vs ~30s）。
+## 软件搬家与还家
 
-## 目录结构
+搬家流程为：预检 → 复制 → 同语义校验 → junction 切换 → 旧源安全清理 → 写入 manifest。
 
-```
-DiskCleaner/
-├── DiskCleaner.exe          # 主程序（5MB 单文件）
-├── Start.bat                # 启动脚本（自动启动 Everything）
-├── config/
-│   └── custom_targets.example.json  # 自定义清理规则示例
-└── Everything/              # Everything 便携版（可选）
-    ├── Everything.exe
-    ├── Everything.ini
-    └── Everything.lng
-```
+- 搬家前关闭目标软件；预检会检查进程和已加载 DLL 的真实路径。
+- 已识别输入法、系统关键路径、纯链接空壳和不安全嵌套目录会被排除或拒绝。
+- 旧源只按已校验目标映射清理，不使用 `/MIR` 清理未知目录。
+- 「软件还家」页可查看记录并执行恢复。
+
+## 重复文件：查找、删除、归集
+
+1. **查找重复**：大小分组、头尾采样和 BLAKE3 全文哈希，结果自动存档。
+2. **删除选中**：按保留策略选择副本，删除前按 500 组/批再次全文校验；中断不会丢失已完成进度。
+3. **集中到一个盘**：目标盘缺少副本的组会复制到 `目标盘:\DiskCleaner归集\`，复制后全文校验并支持断点续传。
+
+哈希缓存使用文件 ID，文件改名或移动后仍可复用。SSD 使用并行哈希，每块 HDD 使用按路径排序的顺序读取；大文件采用无缓冲 I/O，降低系统缓存压力。
 
 ## 自定义清理目标
 
-将 `custom_targets.json` 放在 `DiskCleaner.exe` 同级目录下：
+将 `custom_targets.json` 放在 `DiskCleaner.exe` 同级目录：
 
 ```json
 {
@@ -68,42 +71,25 @@ DiskCleaner/
 }
 ```
 
-| 字段 | 必填 | 说明 |
-|------|------|------|
-| `name` | 是 | 显示名称 |
-| `paths` | 是 | 目标路径（支持 `%ENV_VAR%` 环境变量） |
-| `mode` | 否 | `contents`（默认）/ `directory` / `glob` |
-| `safety` | 否 | `safe`（默认）/ `review` |
-| `desc` | 否 | 描述文字 |
+支持 `contents`（清空目录内容）、`directory`（删除整个目录）和 `glob`（模式匹配）。配置示例随便携包提供。
 
-完整示例见 [`docs/custom_targets.example.json`](docs/custom_targets.example.json)
+## 系统要求与平台边界
 
-## 系统要求
+- **Windows**：Windows 10 / 11（64-bit），持续维护；会员、支付与邀请只适用于 Windows。
+- **Android**：保留历史免费 APK，暂停维护；不含会员、支付或邀请，不承诺后续功能、适配和修复。
 
-- **Windows**: Windows 10 / 11（64-bit）
-- **Android**: Android 8.0+ (API 26+), 推荐 ARM64 设备
+## 下载镜像
+
+- GitHub：[mosjin/DiskCleanerSimple](https://github.com/mosjin/DiskCleanerSimple)
+- Gitee：[mosjin/DiskCleanerSimple](https://gitee.com/mosjin/DiskCleanerSimple)
 
 ## 关于作者
 
-| | |
-|---|---|
-| 视频号 | **小宁静致远** |
-| 公众号 | [**小宁静致远**](https://mp.weixin.qq.com/s/VUZptCjXVfCmaocEQTOLAw) |
-| 知识星球 | [**新人类**](https://wx.zsxq.com/group/15555585121222) |
-| 个人微信 | **mosjin**（暗号: 新人类） |
-| 个人网站 | [jinLab.com](https://jinLab.com) |
-
-## 新人类体验群
-
-扫码加入体验群，获取最新版本、反馈问题、交流使用心得：
-
-<img src="docs/qr_tiyanqun.png" width="300" />
-
-## 赞赏
-
-如果 DiskCleaner 帮到了你，欢迎赞赏支持：
-
-<img src="docs/qr_donate.png" width="250" />
+- 视频号：**小宁静致远**
+- 公众号：[**小宁静致远**](https://mp.weixin.qq.com/s/VUZptCjXVfCmaocEQTOLAw)
+- 知识星球：[**新人类**](https://wx.zsxq.com/group/15555585121222)
+- 个人微信：**mosjin**（暗号：新人类）
+- 个人网站：[jinLab.com](https://jinLab.com)
 
 ## License
 
