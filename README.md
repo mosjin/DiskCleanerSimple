@@ -2,7 +2,7 @@
 
 DiskCleaner 是 Windows 磁盘清理与重复文件管理工具，提供垃圾清理、重复文件删除与归集、软件搬家和软件还家。Windows 版持续维护；Android 版保留为免费存档版，暂停维护。
 
-当前 Windows 版本：**v0.0.7-aay**。
+当前 Windows 版本：**v0.0.7-abb**。
 
 官网：[dc.jinlab.com](https://dc.jinlab.com/)
 
@@ -21,7 +21,7 @@ DiskCleaner 是 Windows 磁盘清理与重复文件管理工具，提供垃圾�
 
 ## 下载与使用
 
-1. 下载最新 [Release](https://github.com/mosjin/DiskCleanerSimple/releases) 中的 `DiskCleaner-portable-v0.0.7-aay.zip`。
+1. 下载最新 [Release](https://github.com/mosjin/DiskCleanerSimple/releases) 中的 `DiskCleaner-portable-v0.0.7-abb.zip`。
 2. 解压后建议右键 `Start.bat` →「以管理员身份运行」。启动器和直接运行 `DiskCleaner.exe` 都会自动请求管理员权限；两种入口均会启动捆绑的 Everything。
 3. 进入「清理」「重复文件」「软件搬家」或「软件还家」页操作。
 
