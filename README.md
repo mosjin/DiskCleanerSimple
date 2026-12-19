@@ -20,7 +20,7 @@ DiskCleaner 是 Windows 磁盘清理与重复文件管理工具，提供垃圾�
 ## 下载与使用
 
 1. 下载最新 [Release](https://github.com/mosjin/DiskCleanerSimple/releases) 中的 `DiskCleaner-portable-v0.0.7-aat.zip`。
-2. 解压后双击 `Start.bat`，启动器会同时启动 Everything 和 DiskCleaner。
+2. 解压后建议右键 `Start.bat` →「以管理员身份运行」，以便处理受保护目录和需要权限的软件搬家；启动器会同时启动 Everything 和 DiskCleaner。
 3. 进入「清理」「重复文件」「软件搬家」或「软件还家」页操作。
 
 也可直接双击 `DiskCleaner.exe`。Everything 未运行时会回退到文件系统扫描，速度通常较慢。
