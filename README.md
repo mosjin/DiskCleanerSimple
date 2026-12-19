@@ -4,6 +4,8 @@ DiskCleaner 是 Windows 磁盘清理与重复文件管理工具，提供垃圾�
 
 当前 Windows 版本：**v0.0.7-aat**。
 
+官网：[dc.jinlab.com](https://dc.jinlab.com/)
+
 <img src="docs/screenshot.png" width="600" alt="DiskCleaner 界面截图" />
 
 ## 功能特点
